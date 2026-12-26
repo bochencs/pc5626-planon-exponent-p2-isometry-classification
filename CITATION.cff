@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this proof or formal verification package, please cite it as below."
+title: "Isometry Classification of Perfect Planon-Only Excitation Theories of Fusion Exponent p^2 (PC-5626)"
+authors:
+  - family-names: "Chen"
+    given-names: "Bo"
+    affiliation: "University of Hong Kong"
+type: software
+license: MIT
+keywords:
+  - fracton order
+  - planon-only topological phases
+  - Hermitian forms over Laurent polynomial rings
+  - quadratic spin forms
+  - Hensel lifting
+  - Lean 4 formal verification

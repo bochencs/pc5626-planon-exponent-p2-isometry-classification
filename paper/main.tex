@@ -1,0 +1,319 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[pdfcreator={},pdfproducer={},hidelinks,bookmarks=false]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\emergencystretch=1em
+
+\title{\textbf{Isometry Classification of Perfect Planon-Only Excitation Theories of Fusion Exponent $p^2$}}
+\author{Bo Chen\\
+\small University of Hong Kong}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We classify all perfect finite-order abelian planon-only excitation theories $(S, \theta)$ of fusion exponent $p^2$ over $R = (\mathbb{Z}/p^2\mathbb{Z})[t, t^{-1}]$ up to $R$-linear isometry for every prime $p$, allowing non-free $R$-modules, and establish complete deciding invariants, resolving the open problem posed by Wickenden, Shirley, Beaudry, and Hermele (\emph{SciPost Phys.} \textbf{20}, 106, 2026). Every such theory carries a canonical filtration $0 \subset pS \subseteq K \subseteq S[p] \subset S$ with $K = (S[p])^\perp$ whose subquotients $V_S = S / S[p] \cong A^r$ ($r \ge 1$), $K \cong A^r$, and $W_S = S[p] / K \cong A^s$ ($s \ge 0$) are free over $A = \mathbb{F}_p[t, t^{-1}]$, inducing a canonical nondegenerate $A$-Hermitian form $H_S$ on $V_S$ ($\det H_S \neq 0$) and a canonical unimodular $A$-Hermitian form $B_{0,S}$ on $W_S$. Choosing any $A$-complement $W \subset S[p]$ splits $(S, \theta) = (S_{\mathrm{pure}}, \theta|_{S_{\mathrm{pure}}}) \perp (W, \theta|_W)$ orthogonally into a pure exponent-$p^2$ theory and a prime-order-$p$ decoupled 2D layer theory, with $S \cong \bigoplus_{i=1}^r M(f_i) \oplus A^s$ where $f_1 \mid \dots \mid f_r$ are the Smith normal form invariant factors of $H_S$. By Hensel congruence lifting, $(S, \theta)$ decouples into 2D layers if and only if $\det H_S \in A^\times$ (in particular, every free-module perfect theory $S \cong R^r$ decouples), whereas every nondegenerate $H$ with $\det H \notin A^\times$ (such as $H = (t + t^{-1})$ for any prime $p$) realizes a non-free coupled 3D theory. For odd primes $p \ge 3$, isometry classes biject onto pairs $([V_S, H_S], [W_S, B_{0,S}])$ and are decided in closed form by $(r, s, \delta_0(W_S), [\det H_S], \mathrm{SNF}(H_S), (\delta_{\pm 1, 2m}(H_S))_{m \ge 0})$. For $p = 2$, Frobenius linearity guarantees $2^{\dim_{\mathbb{F}_2}\ker\epsilon(H_S)} \ge 1$ spin characters $v_\theta \in \overline{V}_S$; fixed-$(V_S, H_S)$ spin classes biject onto $(s, \pi(W_S), v_\theta, \beta_S, \Gamma(S_1, \theta_1))$, and global isometry is decided over the finite quotient ring $A / (1 + t)^K A$ with $K = 2\operatorname{ord}_{1+t}(\det H_S) + 6$ via an exact Newton--Hensel local Hermitian congruence lifting theorem and Strong Approximation.
+\end{abstract}
+
+\section{Introduction and Main Classification Overview}
+
+Three-dimensional gapped foliated phases whose topological excitations move solely within two-dimensional planes (planons) are governed algebraically by translation-invariant quadratic spin modules over Laurent polynomial rings~\cite{Wickenden26}. In~\cite{Wickenden26}, Wickenden, Shirley, Beaudry, and Hermele established the excitation-detector principle for planon-only abelian fracton orders and classified all perfect planon-only excitation theories of prime fusion exponent $p$, showing in particular that because $\mathbb{F}_p[t, t^{-1}]$ is a principal ideal domain (PID), every prime-order perfect theory has a free underlying module and decouples into a stack of 2D topological layers. By contrast, for composite exponent $p^2$, the base ring
+\begin{equation*}
+R := (\mathbb{Z}/p^2\mathbb{Z})[t, t^{-1}]
+\end{equation*}
+is no longer a PID and admits non-free finitely generated modules such as the twisted 1-foliated model at $p = 2$, leaving open the complete isometry classification and deciding invariants of perfect planon-only theories of exponent $p^2$~\cite{Wickenden26}. Related work on skew-Hermitian quasi-symplectic Witt groups of Pauli stabilizer codes~\cite{RubaYang25} reduces Witt-equivalence calculations to prime order without classifying perfect quadratic spin theories of exponent $p^2$.
+
+Let $A := R / pR \cong \mathbb{F}_p[t, t^{-1}]$, equip both $R$ and $A$ with the Laurent involution $\overline{\sum_j c_j t^j} := \sum_j c_j t^{-j}$, let $A_0 := \{a \in A : \bar{a} = a\} = \mathbb{F}_p[u]$ ($u := t + t^{-1}$), and denote by $\epsilon : A \to \mathbb{F}_p$, $\epsilon(f) := f(1)$, the augmentation map.
+
+\begin{definition}[Perfect Planon-Only Theory of Exponent $p^2$]
+\label{def:theory}
+For a prime $p$, a \emph{perfect planon-only excitation theory of exponent $p^2$} is a pair $(S, \theta)$ where:
+\begin{enumerate}
+\item $S$ is a finitely generated $R$-module of exponent $p^2$ ($p^2 S = 0$, $p S \neq 0$) such that $t^m x = x$ with $m \in \mathbb{Z} \setminus \{0\}$ implies $x = 0$;
+\item $\theta : S \to \mathbb{Q}/\mathbb{Z}$ is a translation-invariant quadratic form ($\theta(t x) = \theta(x)$, $\theta(n x) = n^2 \theta(x)$ for $n \in \mathbb{Z}$) whose mutual braiding form $b(x, y) := \theta(x + y) - \theta(x) - \theta(y)$ satisfies $b(t^j x, y) = 0$ for all sufficiently large $|j|$ for each fixed pair $(x, y) \in S \times S$;
+\item identifying $\mathbb{Z}/p^2\mathbb{Z} \xrightarrow{\sim} \frac{1}{p^2}\mathbb{Z}/\mathbb{Z}$ via $\tilde{c} \mapsto \frac{1}{p^2}\tilde{c} \pmod 1$ so that $b(x, y) = \frac{1}{p^2}\tilde{b}(x, y) \pmod 1$, the $R$-Hermitian pairing
+\begin{equation*}
+B(x, y) := \sum_{j \in \mathbb{Z}} \tilde{b}(t^j x, y)\, t^j \in R
+\end{equation*}
+(satisfying $B(x, t y) = t B(x, y)$, $B(t x, y) = t^{-1} B(x, y)$, and $B(y, x) = \overline{B(x, y)}$) induces an $R$-module isomorphism $\Phi : S \xrightarrow{\sim} \mathrm{Hom}_R(S, R)$, $x \mapsto B(x, \cdot)$, where $\mathrm{Hom}_R(S, R)$ carries the twisted scalar action $(r \cdot \psi)(y) := \bar{r}\, \psi(y)$.
+\end{enumerate}
+Two theories $(S, \theta)$ and $(S', \theta')$ are \emph{isometric} ($(S, \theta) \cong (S', \theta')$) if there exists an $R$-module isomorphism $\varphi : S \xrightarrow{\sim} S'$ satisfying $\theta'(\varphi(x)) = \theta(x)$ for all $x \in S$.
+\end{definition}
+
+Table~\ref{tab:summary} summarizes our complete classification across all primes $p$. Lean~4 (\texttt{v4.35.0} with Mathlib \texttt{v4.35.0}) machine-checks all 15 algebraic theorems listed in the repository documentation (canonical torsion filtration, orthogonal $B$ and $\theta$ splitting, mod-$p$ descent and filtered-basis shifts, Hensel congruence decoupling, non-free coupled $f$-presentation models and $M(t + t^{-1})$ non-freeness for all primes $p$, characteristic-2 Frobenius spin solvability and $\beta_S$ descent, symmetric gauge hyperplane $\chi^\perp$, 4-semion sign reversal, 6-class twisted 1-foliated spin classification, and the exact Newton--Hensel local Hermitian congruence lifting step), while the PID Smith normal form decomposition, Djokovi\'c's prime-order reduction, and the $r \ge 2$ global function-field Strong Approximation and Jacobowitz local Jordan theorems are proved analytically below and cross-checked by exact arithmetic in Python.
+
+\begin{table}[t]
+\centering
+\caption{Summary of structural invariants and deciding criteria for perfect planon-only theories $(S, \theta)$ of exponent $p^2$ ($V_S = S/S[p] \cong A^r$, $K = (S[p])^\perp \cong A^r$, $W_S = S[p]/K \cong A^s$).}
+\label{tab:summary}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+\toprule
+Regime & Module \& Decoupling Structure & Complete Deciding Invariants \\
+\midrule
+All primes $p \ge 2$ &
+$S \cong \bigoplus_{i=1}^r M(f_i) \oplus A^s$ ($f_1 \mid \dots \mid f_r$ SNF of $H_S$); decouples into 2D layers iff $\det H_S \in A^\times$ (every free $S \cong R^r$ decouples). &
+Non-free 3D coupled theory realized for every nondegenerate $H \in M_r(A)$ with $\det H \notin A^\times$ (e.g.\ $H = (t + t^{-1})$). \\
+\addlinespace
+Odd primes $p \ge 3$ &
+$\theta(x) = \frac{1}{p^2}(2^{-1}\tilde{b}(x, x)) \pmod 1$ fixed by $B$; bijects onto $([V_S, H_S], [W_S, B_{0,S}])$. &
+$(r, s, \delta_0(W_S), [\det H_S], \mathrm{SNF}(H_S))$ plus ramified Jordan symbols $(\delta_{+1, 2m}(H_S))_{m \ge 0}$ and $(\delta_{-1, 2m}(H_S))_{m \ge 0}$. \\
+\addlinespace
+Even prime $p = 2$ &
+$2^{\dim_{\mathbb{F}_2}\ker\epsilon(H_S)} \ge 1$ spin characters $v_\theta \in \overline{V}_S$; fixed-$(V_S, H_S)$ gauge classes biject onto $(s, \pi(W_S), v_\theta, \beta_S, \Gamma(S_1, \theta_1))$. &
+$(r, s, \pi(W_S), \Gamma(S_1, \theta_1), \det H_S, \mathrm{SNF}(H_S))$ plus finite $\mathrm{GL}_r(A / (1 + t)^K A)$ congruence ($K = 2\operatorname{ord}_{1+t}(\det H_S) + 6$) matching $(v_\theta, \beta_S)$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Canonical Filtration and Orthogonal Prime-Order Splitting}
+
+Let $S[p] := \{x \in S : p x = 0\}$ and $pS := \{p z : z \in S\}$.
+
+\begin{theorem}[Canonical Torsion-Orthogonal Filtration]
+\label{thm:filtration}
+Let $(S, \theta)$ be a perfect planon-only theory of exponent $p^2$, and set $K := (S[p])^\perp = \{x \in S : B(x, y) = 0 \text{ for all } y \in S[p]\}$. Then:
+\begin{enumerate}
+\item For all $x \in S[p]$ and $y \in S$, both $B(x, y)$ and $B(y, x)$ lie in $R[p] = pR$, and $B(p z, y) = 0$ for all $z \in S$ and $y \in S[p]$.
+\item The canonical submodule inclusion chain $0 \subset pS \subseteq K \subseteq S[p] \subset S$ holds.
+\item Each of $V_S := S / S[p] \cong A^r$ ($r \ge 1$), $K \cong A^r$, and $W_S := S[p] / K \cong A^s$ ($s \ge 0$) is a finitely generated free $A$-module.
+\item Identifying $pR \cong A$ via $p \tilde{a} \leftrightarrow a$, the pairing $\Omega_S : V_S \times K \to A$ defined by $p \Omega_S([x], y) = B(x, y)$ is unimodular on both sides, the quotient pairing $H_S([x], [y]) := B(x, y) \bmod pR$ on $V_S$ is $A$-Hermitian and nondegenerate ($\det H_S \in A_0 \setminus \{0\}$) with $\Omega_S([x], p z) = H_S([x], [z])$, and $B_{0,S}(x + K, y + K) := \frac{1}{p} B(x, y)$ on $W_S$ is unimodular $A$-Hermitian.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) For $x \in S[p]$ and $y \in S$, $p B(x, y) = B(p x, y) = 0$ and $p B(y, x) = B(y, p x) = 0$, so $B(x, y), B(y, x) \in pR$. For $z \in S$ and $y \in S[p]$, $B(p z, y) = B(z, p y) = 0$, giving $pS \subseteq K$. Conversely, if $x \in K$, then for every $z \in S$ we have $p z \in S[p]$, so $B(p x, z) = B(x, p z) = 0$; injectivity of $\Phi$ yields $p x = 0$, so $K \subseteq S[p]$.
+
+(3) Since $R$ is Noetherian and $S$ is finitely generated, $S[p], K, V_S, W_S$ are finitely generated modules over the Euclidean PID $A = \mathbb{F}_p[t, t^{-1}]$. If $x \in S[p] \setminus \{0\}$ were annihilated by $0 \neq g \in A$, then $A x \cong A / I$ ($(g) \subseteq I \subsetneq A$) would be a nonzero finite set on which $t$ acts bijectively, giving $t^m x = x$ for some $m \ge 1$, a contradiction. Thus $S[p]$ is torsion-free and hence free over $A$. If $[x] \in V_S$ and $0 \neq g \in A$ satisfy $g [x] = 0$, lifting $g$ to $\tilde{g} \in R$ gives $\tilde{g} x \in S[p]$, so $g(p x) = p(\tilde{g} x) = 0$ in $S[p]$; torsion-freeness of $S[p]$ gives $p x = 0$, hence $[x] = 0$. Thus $V_S \cong A^r$ is free over $A$, with $r \ge 1$ since $p S \neq 0$.
+
+(4) Applying $\mathrm{Hom}_R(-, R)$ to the periodic free $R$-resolution $\cdots \xrightarrow{\cdot p} R \xrightarrow{\cdot p} R \to A \to 0$ gives $0 \to \mathrm{Hom}_R(A, R) \to R \xrightarrow{\cdot p} R \xrightarrow{\cdot p} R \to \cdots$. Because $\ker(\cdot p : R \to R) = pR = \mathrm{im}(\cdot p : R \to R)$, we have $\mathrm{Ext}^1_R(A, R) = 0$ and thus $\mathrm{Ext}^1_R(V_S, R) \cong \mathrm{Ext}^1_R(A^r, R) = 0$. Dualizing $0 \to S[p] \to S \to V_S \to 0$ yields the short exact sequence
+\begin{equation*}
+0 \longrightarrow \mathrm{Hom}_R(V_S, R) \longrightarrow \mathrm{Hom}_R(S, R) \xrightarrow{\;\mathrm{res}\;} \mathrm{Hom}_R(S[p], R) \longrightarrow 0.
+\end{equation*}
+Since $\Phi^{-1}(\ker \mathrm{res}) = (S[p])^\perp = K$ and $\mathrm{Hom}_R(M, R) \cong \mathrm{Hom}_A(M, \overline{A})$ for any $A$-module $M$, $\Phi$ restricts to an isomorphism $K \xrightarrow{\sim} \mathrm{Hom}_A(V_S, \overline{A}) \cong A^r$ (proving $K \cong A^r$ and unimodularity of $\Omega_S$) and induces an $A$-module isomorphism $S / K \xrightarrow{\sim} \mathrm{Hom}_A(S[p], \overline{A})$. Hence $S / K$ is free over $A$, and its submodule $W_S = S[p] / K \subseteq S / K$ is free of some rank $s \ge 0$. Splitting $0 \to K \to S[p] \to W_S \to 0$ over $A$ gives
+\begin{equation*}
+0 \longrightarrow \mathrm{Hom}_A(W_S, \overline{A}) \longrightarrow \mathrm{Hom}_A(S[p], \overline{A}) \xrightarrow{\;\mathrm{res}_K\;} \mathrm{Hom}_A(K, \overline{A}) \longrightarrow 0.
+\end{equation*}
+Because $B(S[p], K) = 0$, the surjection $\mathrm{res}_K \circ \Phi : S / K \twoheadrightarrow \mathrm{Hom}_A(K, \overline{A})$ vanishes on $W_S$ and induces a surjection $(S / K) / W_S = V_S \twoheadrightarrow \mathrm{Hom}_A(K, \overline{A})$ between free $A$-modules of equal rank $r$, which is an isomorphism. Thus $\ker(\mathrm{res}_K \circ \Phi) = W_S$, so $\Phi$ induces $W_S \xrightarrow{\sim} \mathrm{Hom}_A(W_S, \overline{A})$ via $B_{0,S}$. Well-definedness of $H_S$ and $\Omega_S([x], p z) = H_S([x], [z])$ follow from (1); since $\mu_p : V_S \to K$, $[z] \mapsto p z$, has $\ker \mu_p = 0$, $\mu_p$ is an injective map between rank-$r$ free $A$-modules, forcing $\det H_S \in A_0 \setminus \{0\}$.
+\end{proof}
+
+\begin{theorem}[Orthogonal Splitting of the Prime-Order Summand]
+\label{thm:splitting}
+Choose any $A$-module complement $W \subset S[p]$ so that $S[p] = K \oplus W$ ($W \cong W_S \cong A^s$), and set $S_{\mathrm{pure}} := W^\perp$. Then:
+\begin{enumerate}
+\item $S = S_{\mathrm{pure}} \oplus W$ with $B(x + w, x' + w') = B(x, x') + B(w, w')$ and $\theta(x + w) = \theta(x) + \theta(w)$ for all $x, x' \in S_{\mathrm{pure}}$ and $w, w' \in W$.
+\item $(W, \theta|_W)$ is a perfect prime-order-$p$ theory with mutual form $(W_S, B_{0,S})$, and $(S_{\mathrm{pure}}, \theta|_{S_{\mathrm{pure}}})$ is a pure perfect exponent-$p^2$ theory with $S_{\mathrm{pure}}[p] = K$ and quotient form $(V_S, H_S)$.
+\item Let $f_1 \mid f_2 \mid \dots \mid f_r$ in $A \setminus \{0\}$ be the Smith normal form invariant factors of $H_S$, and set $M(f) := (R \oplus R) / \langle p m - \tilde{f} e, p e \rangle$. Then $S_{\mathrm{pure}} \cong \bigoplus_{i=1}^r M(f_i)$ and $S \cong \bigoplus_{i=1}^r M(f_i) \oplus A^s$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Unimodularity of $B_{0,S}$ on $W$ implies $W \cap W^\perp = \{0\}$ and provides, for each $z \in S$, a unique $w \in W$ satisfying $B(z, w') = B(w, w')$ for all $w' \in W$. Hence $z = (z - w) + w \in W^\perp \oplus W$ splits $B$ orthogonally, and $b(x, w) = 0$ yields $\theta(x + w) = \theta(x) + \theta(w)$. Part (2) follows by restricting $\Phi$ across $S_{\mathrm{pure}} \oplus W$. For (3), in an $A$-basis $[m_1], \dots, [m_r]$ of $V_S$ and its $\Omega_S$-dual basis $e_1, \dots, e_r$ of $K$, the relations of $S_{\mathrm{pure}}$ are $p m_j = \sum_{i=1}^r H_{S, ij} e_i$ and $p e_i = 0$; diagonalizing $P H_S Q = \operatorname{diag}(f_1, \dots, f_r)$ over the PID $A$ yields $S_{\mathrm{pure}} \cong \bigoplus_{i=1}^r M(f_i)$.
+\end{proof}
+
+\section{Filtered Shifts, Hensel Decoupling, and Coupled 3D Models}
+
+\begin{theorem}[Filtered-Basis Shift Identity]
+\label{thm:shift}
+Let $m_1, \dots, m_r \in S_{\mathrm{pure}}$ lift an $A$-basis of $V_S$ with $\Omega_S$-dual basis $e_1, \dots, e_r \in K$ ($p e_l = 0$, $B(e_l, e_k) = 0$, $B(m_i, e_k) = p \delta_{ik}$). Every other lift of $[m_1], \dots, [m_r]$ has the form $m'_i = m_i + \sum_{l=1}^r c_{li} e_l$ ($c_{li} \in R$) and satisfies $p m'_i = p m_i$, $B(m'_i, e_j) = B(m_i, e_j)$, and $B(m'_i, m'_j) = B(m_i, m_j) + p(c_{ij} + \overline{c_{ji}})$.
+\end{theorem}
+
+\begin{proof}
+Expand $B(m'_i, m'_j)$ using $B(e_l, e_k) = 0$, $B(m_i, e_k) = p \delta_{ik}$, and $B(e_l, m_j) = \overline{B(m_j, e_l)} = p \delta_{jl}$.
+\end{proof}
+
+\begin{theorem}[Decoupling Criterion and Free-Module Decoupling]
+\label{thm:decoupling}
+For every prime $p \ge 2$, a perfect planon-only theory $(S, \theta)$ of exponent $p^2$ is isometric to a stack of decoupled 2D layers if and only if $\det H_S \in A^\times$ (equivalently, $S \cong R^r \oplus A^s$). In particular, every perfect theory of exponent $p^2$ on a free $R$-module $S \cong R^r$ decouples into 2D layers.
+\end{theorem}
+
+\begin{proof}
+If $(S, \theta)$ decouples into 2D layers, then $S \cong S^{(2\mathrm{D})} \otimes_{\mathbb{Z}} \mathbb{Z}[t, t^{-1}] \cong R^r \oplus A^s$, so $p S = K$ and $\det H_S \in A^\times$. Conversely, suppose $\det H_S \in A^\times$. By Theorem~\ref{thm:splitting}, $(S, \theta) = (S_{\mathrm{pure}}, \theta|_{S_{\mathrm{pure}}}) \perp (W, \theta|_W)$ with $S_{\mathrm{pure}} \cong R^r$ ($M(1) \cong R$) and $(W, \theta|_W)$ of prime order $p$. By Djokovi\'c's theorem~\cite{Djokovic76} and~\cite[Proposition 9.7, Theorem 9.8, Lemma 9.13, and Corollary 9.21]{Wickenden26}, $(W, \theta|_W)$ decouples into 2D layers and there exists $U_0 \in \mathrm{GL}_r(A)$ such that $B_0 := U_0^\dagger H_S U_0 \in \mathrm{GL}_r(\mathbb{F}_p)$ is constant symmetric. Lifting $U_0$ and $U_0^{-1}$ entrywise to $\widehat{U}_0, \widehat{V}_0 \in M_r(R)$ gives $\widehat{U}_0 \widehat{V}_0 = I_r + p E$ with $(I_r + p E)^{-1} = I_r - p E$, so $\widehat{U}_0 \in \mathrm{GL}_r(R)$. In the $\widehat{U}_0$-transformed basis of $S_{\mathrm{pure}} \cong R^r$, the Gram matrix is $\widetilde{B}_0 + p \Delta$ with constant invertible symmetric $\widetilde{B}_0 \in M_r(\mathbb{Z}/p^2\mathbb{Z})$ and $\Delta^\dagger = \Delta \in M_r(R)$. Choose $Y \in M_r(R)$ by setting $Y_{ij} := -\Delta_{ij}$ and $Y_{ji} := 0$ for $i < j$, and $Y_{ii}(t) := -\sum_{k \ge 1} \delta_{i,k} t^k$ where $\Delta_{ii}(t) = \delta_{i,0} + \sum_{k \ge 1} \delta_{i,k}(t^k + t^{-k})$. Setting $U_1 := I_r + p \widetilde{B}_0^{-1} Y \in \mathrm{GL}_r(R)$ (with inverse $I_r - p \widetilde{B}_0^{-1} Y$) and using $p^2 = 0$ in $R$ gives
+\begin{equation*}
+U_1^\dagger (\widetilde{B}_0 + p \Delta) U_1 = \widetilde{B}_0 + p(\Delta + Y^\dagger + Y) \in M_r(\mathbb{Z}/p^2\mathbb{Z}),
+\end{equation*}
+which is purely constant (degree $0$ in $t$). Thus distinct planes are mutually $b$-orthogonal, so $\theta$ also splits additively across planes, decoupling $(S, \theta)$ into 2D layers.
+\end{proof}
+
+\begin{theorem}[Realization of Non-Free Coupled 3D Theories]
+\label{thm:coupled}
+For every prime $p \ge 2$ and every Hermitian matrix $H \in M_r(A)$ with $\det H \neq 0$, let $\widetilde{H} \in M_r(R)$ be a Hermitian lift of $H$ and set
+\begin{equation*}
+S_{\mathrm{pure}}(H) := (R^r \oplus R^r) / N_H, \qquad
+N_H := \Big\langle \xi_j := p m_j - \sum_{i=1}^r \widetilde{H}_{ij} e_i,\;\; \eta_i := p e_i \;\;(1 \le i, j \le r) \Big\rangle_R.
+\end{equation*}
+Then $S_{\mathrm{pure}}(H)$ admits at least one translation-invariant quadratic spin form $\theta$ with $B(m_i, m_j) = \widetilde{H}_{ij}$, $B(m_i, e_j) = p \delta_{ij}$, and $B(e_i, e_j) = 0$; every such $(S_{\mathrm{pure}}(H), \theta)$ is a perfect planon-only theory of exponent $p^2$ with $(V_{S_{\mathrm{pure}}(H)}, H_{S_{\mathrm{pure}}(H)}) \cong (A^r, H)$ and $W_{S_{\mathrm{pure}}(H)} = 0$; and whenever $\det H \notin A^\times$ (in particular for $H = (t + t^{-1})$ at every prime $p$), $(S_{\mathrm{pure}}(H), \theta)$ is non-free and does not decouple into 2D layers.
+\end{theorem}
+
+\begin{proof}
+On $F_{2r} := R^r \oplus R^r$, the Hermitian form $\widetilde{B} = \begin{pmatrix} \widetilde{H} & p I_r \\ p I_r & 0 \end{pmatrix}$ satisfies $N_H \subseteq \operatorname{rad}(\widetilde{B})$ and descends to $S_{\mathrm{pure}}(H)$. For odd $p$, $\theta(x) = \frac{1}{p^2}(2^{-1}\tilde{b}(x, x)) \pmod 1$ descends directly. For $p = 2$, a quadratic refinement $\widetilde{\theta} : F_{2r} \to \frac{1}{8}\mathbb{Z}/\mathbb{Z}$ with $\widetilde{\theta}(e_i) = \frac{1}{2}\chi_i$ ($\chi \in \mathbb{F}_2^r$) and $2\widetilde{\theta}(m_j) = \frac{1}{4}(\widetilde{H}_{jj})_0 \pmod 1$ satisfies $\widetilde{\theta}(2 e_i) = 0$ and
+\begin{equation*}
+\widetilde{\theta}(\xi_j) = 4\widetilde{\theta}(m_j) + \sum_{i=1}^r \widetilde{\theta}(\widetilde{H}_{ij} e_i)
+\equiv \frac{1}{2}(H_{jj})_0 + \frac{1}{2}\sum_{i=1}^r \epsilon(H_{ij}) \chi_i \pmod 1.
+\end{equation*}
+Since $\overline{H_{jj}} = H_{jj}$ in $\mathbb{F}_2[t, t^{-1}]$ implies $(H_{jj})_0 \equiv \epsilon(H_{jj}) \pmod 2$, $\widetilde{\theta}$ descends to $S_{\mathrm{pure}}(H)$ iff $\sum_{i=1}^r \epsilon(H_{ij}) \chi_i = \epsilon(H_{jj})$ in $\mathbb{F}_2$ for all $j$. For any symmetric $M = \epsilon(H) \in M_r(\mathbb{F}_2)$ and $v \in \mathbb{F}_2^r$, Frobenius linearity gives $v^T M v = \sum_{i=1}^r v_i^2 M_{ii} = v^T \operatorname{diag}(M)$, so $\ker(M) \subseteq \operatorname{diag}(M)^\perp$ and $\operatorname{diag}(M) \in \operatorname{im}(M)$, producing $2^{\dim_{\mathbb{F}_2}\ker\epsilon(H)} \ge 1$ valid vectors $\chi$.
+
+As an $A$-module extension $0 \to E \to S_{\mathrm{pure}}(H) \to A^r \to 0$ with $E = \bigoplus_{i=1}^r A e_i \cong A^r$, $S_{\mathrm{pure}}(H)$ has no nonzero $t^k$-fixed points ($k \neq 0$) and has exponent $p^2$ since $H \neq 0$. If $\Phi(x) = 0$ for $x = \sum_j \tilde{a}_j m_j + \sum_i \tilde{d}_i e_i$, pairing with $e_l$ forces $a_l = 0$ in $A$ and pairing with $m_l$ forces $d_l = 0$ in $A$; conversely, any $\psi \in \mathrm{Hom}_R(S_{\mathrm{pure}}(H), R)$ has $\psi(e_i) = p \overline{a_i}$, and $\psi' := \psi - \Phi(\sum_j \tilde{a}_j m_j)$ vanishes on $E$, so $p \psi'(m_j) = \psi'(p m_j) = 0$ gives $\psi'(m_j) = p \overline{d_j}$, matched by $\Phi(\sum_i \tilde{d}_i e_i)$. Since $\det H \neq 0$, $p(\sum_j \tilde{a}_j m_j) = 0 \iff H a = 0 \iff a = 0$ in $A^r$, giving $S_{\mathrm{pure}}(H)[p] = E = K$. Non-decoupling when $\det H \notin A^\times$ follows from Theorem~\ref{thm:decoupling}; for $f = t + t^{-1}$, comparing top and bottom degrees of $(t + t^{-1})a$ shows $(t + t^{-1})a \neq 1$ for all $a \in A$.
+\end{proof}
+
+\section{Odd-Prime Classification and Even-Prime Spin-Gauge Bijection}
+
+\begin{theorem}[Odd-Prime Bijection with $A$-Hermitian Lattice Data]
+\label{thm:odd_bijection}
+For every odd prime $p \ge 3$, $(S, \theta) \mapsto ([V_S, H_S], [W_S, B_{0,S}])$ is a bijection from $R$-linear isometry classes of perfect planon-only theories of exponent $p^2$ onto pairs of a rank-$r \ge 1$ nondegenerate $A$-Hermitian lattice class and a rank-$s \ge 0$ unimodular $A$-Hermitian class.
+\end{theorem}
+
+\begin{proof}
+Surjectivity follows from Theorem~\ref{thm:coupled} stacked orthogonally with the prime-order-$p$ theory on $(W, B_0)$. For injectivity, by Theorem~\ref{thm:splitting} it suffices to compare two pure theories $(S_{\mathrm{pure}}, \theta)$ and $(S'_{\mathrm{pure}}, \theta')$ whose quotient forms are both represented by $H \in M_r(A)$ relative to lifts $(m_i, e_i)$ and $(\tilde{m}_i, \tilde{e}_i)$. Fixing a Hermitian lift $\widetilde{H} \in M_r(R)$, we have $B(m_i, m_j) = \widetilde{H}_{ij} + p \Delta_{ij}$ ($\Delta^\dagger = \Delta \in M_r(A)$). Since $2 \in \mathbb{F}_p^\times$, setting $c_{ij} := -\Delta_{ij}$ ($i < j$), $c_{ii} := -2^{-1}\Delta_{ii}$, and $c_{ij} := 0$ ($i > j$) satisfies $c_{ij} + \overline{c_{ji}} = -\Delta_{ij}$, so Theorem~\ref{thm:shift} normalizes $B(m'_i, m'_j) = \widetilde{H}_{ij}$ and similarly $B'(\tilde{m}'_i, \tilde{m}'_j) = \widetilde{H}_{ij}$. Because $\theta = \frac{1}{p^2}(2^{-1}\tilde{b}) \pmod 1$ is determined by $B$, $m'_i \mapsto \tilde{m}'_i$, $e_i \mapsto \tilde{e}_i$ is an $R$-linear isometry.
+\end{proof}
+
+Now let $p = 2$, $\overline{V}_S := V_S / (1 + t)V_S \cong \mathbb{F}_2^r$, and let $(S_1, \theta_1)$ be the $N = 1$ compactification $S_1 := S / (1 + t)S$ ($|S_1| = 4^r 2^s$) with projection $\pi_S : S_1 \twoheadrightarrow \overline{V}_S$ ($\ker \pi_S = \overline{K} \oplus \overline{W}$) and mutual form $b_1(\bar{x}, \bar{y}) = \frac{1}{4}\epsilon(B(x, y)) \pmod 1$. Because $2\theta|_K : \overline{K} \to \mathbb{F}_2$ is $\mathbb{F}_2$-linear, unimodularity of $\epsilon(\Omega_S)$ defines a unique spin character $v_\theta \in \overline{V}_S$ via $\theta(y) = \frac{1}{2}\epsilon(\Omega_S)(v_\theta, \bar{y}) \pmod 1$ for all $y \in K$.
+
+\begin{theorem}[Even-Prime Four-Invariant Bijection on Fixed $(V_S, H_S)$]
+\label{thm:p2_fixed}
+Fix $p = 2$ and a rank-$r$ nondegenerate $A$-Hermitian space $(V_S, H_S)$. Two perfect exponent-$4$ theories $(S, \theta)$ and $(S', \theta')$ with canonical quotient $(V_S, H_S)$ are isometric via an $R$-linear isometry inducing the identity on $V_S$ if and only if they share:
+\begin{enumerate}
+\item $s = \operatorname{rank}_A W_S \in \mathbb{Z}_{\ge 0}$ and the parity $\pi(W_S) \in \{\mathrm{even}, \mathrm{odd}\}$ of $(W_S, B_{0,S})$, where $\pi(W_S) = \mathrm{even}$ iff $\epsilon(B_{0,S})(w, w) = 0$ for all $w \in W_S$;
+\item the spin character $v_\theta \in \overline{V}_S$ (equivalently, the unique fiber $a \in \overline{V}_S$ with $\sum_{x \in \pi_S^{-1}(a)} e^{2\pi i \theta_1(x)} \neq 0$);
+\item when $\pi(W_S) = \mathrm{even}$, the quadratic refinement $\beta_S : \overline{V}_S \to \frac{1}{4}\mathbb{Z}/\mathbb{Z}$ defined by $\beta_S(\pi_S(x)) := 2\theta_1(x)$;
+\item the normalized $N = 1$ Gauss sum $\Gamma(S_1, \theta_1) := 2^{-(r + s/2)} \sum_{x \in S_1} e^{2\pi i \theta_1(x)} \in \mu_8$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Invariance of (1), (2), and (4) is immediate. When $\pi(W_S) = \mathrm{even}$, every $z \in \ker \pi_S = \overline{K} \oplus \overline{W}$ satisfies $2 z = 0$ and $b_1(z, z) = 0$, so $2\theta_1(x + z) = 2\theta_1(x) + b_1(z, z) + 2 b_1(x, z) = 2\theta_1(x)$ and $\beta_S$ is well-defined. On each fiber $\pi_S^{-1}(a) = \{x_a + y + w : y \in \overline{K}, w \in \overline{W}\}$ with representative $x_a$ in $S_{\mathrm{pure}} / (1+t)S_{\mathrm{pure}}$, we have $\theta_1(x_a + y + w) = \theta_1(x_a) + \theta_1(w) + \frac{1}{2}\epsilon(\Omega_S)(a + v_\theta, y) \pmod 1$; summing $e^{2\pi i \theta_1}$ over $y \in \overline{K}$ cancels for $a \neq v_\theta$ and yields
+\begin{equation*}
+\Gamma(S_1, \theta_1) = e^{2\pi i \theta_1(x_{v_\theta})} \cdot \Gamma(\overline{W}, q_W), \qquad
+\Gamma(\overline{W}, q_W) := 2^{-s/2}\sum_{w \in \overline{W}} e^{2\pi i \theta_1(w)} \in \mu_8.
+\end{equation*}
+
+For sufficiency, decouple $(W, \theta|_W)$ so $B_W = \epsilon(B_{0,S}) \in \mathrm{GL}_s(\mathbb{F}_2)$ is constant with spin form $q_W = \theta_1|_{\overline{W}}$, and use Theorem~\ref{thm:shift} to normalize off-diagonal and non-constant coefficients of $B(m_i, m_j)$ to $\{0, 1\}$ with symmetric pairs $t^k + t^{-k}$ on the diagonal. Gauge transformations preserving this normalized form are parameterized by $(C, u_1, \dots, u_r)$ ($C \in M_r(\mathbb{F}_2)$, $u_i \in \mathbb{F}_2^s$) with $C_{ij} + C_{ji} = u_i^T B_W u_j$, acting via $m'_i = m_i + \sum_l C_{li} e_l + u_i$ and $w'_a = w_a - \sum_i (u_i^T B_W w_a) e_i$, which shifts
+\begin{align*}
+\theta_1(\bar{m}'_i) &= \theta_1(\bar{m}_i) + \frac{1}{2}\Bigl(\sum_{l=1}^r C_{li} \chi_l + C_{ii}\Bigr) + q_W(u_i), \\
+q_{W'}(\bar{w}'_a) &= q_W(w_a) + \frac{1}{2}\Bigl(\sum_{i=1}^r \chi_i u_i\Bigr)^T B_W w_a.
+\end{align*}
+Doubling gives $2\theta_1(\bar{m}'_i) = 2\theta_1(\bar{m}_i) + \frac{1}{2} B_W(u_i, u_i) \pmod 1$. If $\pi(W_S) = \mathrm{even}$, equality $\beta_S = \beta_{S'}$ gives $2\theta_1(\bar{m}_i) = 2\theta'_1(\bar{m}_i)$; if $\pi(W_S) = \mathrm{odd}$, choosing $w_* \in \overline{W}$ with $B_W(w_*, w_*) = 1$ and $u_i \in \{0, w_*\}$ aligns $2\theta_1(\bar{m}_i) = 2\theta'_1(\bar{m}_i)$ for all $i$. Next, for pure-$C$ shifts ($u_i = 0$, $C^T = C$), $\Delta(C)_i := \sum_l C_{li} \chi_l + C_{ii} \in \mathbb{F}_2^r$ satisfies $\chi^T \Delta(C) = \chi^T C \chi + \sum_i \chi_i C_{ii} = 0$, and conversely every $\delta \in \chi^\perp$ is realized by an explicit symmetric $C \in M_r(\mathbb{F}_2)$ (diagonal if $\chi = 0$, or supported on row/column $i_0$ with $\chi_{i_0} = 1$ and diagonal entries where $\chi_i = 0$).
+\begin{itemize}
+\item If $v_\theta = 0$ ($\chi = 0$), then $\Gamma(S_1, \theta_1) = \Gamma(\overline{W}, q_W)$, so Wall's classification of $\mathbb{Z}_2$ quadratic forms~\cite{Wall63,Wall72} aligns $(B_W, q_W) = (B'_W, q'_W)$ via $\mathrm{GL}_s(\mathbb{F}_2)$, and $\chi^\perp = \mathbb{F}_2^r$ aligns $\theta_1(\bar{m}_i) = \theta'_1(\bar{m}_i)$ via symmetric $C$.
+\item If $v_\theta \neq 0$ ($\chi_{i_0} = 1$), $2\theta_1(x_{v_\theta}) = 2\theta'_1(x_{v_\theta})$ forces $e^{2\pi i \theta'_1(x_{v_\theta})} = \pm e^{2\pi i \theta_1(x_{v_\theta})}$ and hence $\Gamma(\overline{W}, q'_W) = \pm \Gamma(\overline{W}, q_W)$. Whenever $\Gamma(\overline{W}, q'_W) = -\Gamma(\overline{W}, q_W)$, there exists $u_* \in \overline{W}$ with $B_W(u_*, u_*) = 0$ negating $\Gamma(\overline{W}, q_W)$ under $q_W(w) \mapsto q_W(w) + \frac{1}{2} u_*^T B_W w$ (for even $W_S$, take $q_W(u_*) = \frac{1}{2}$ to flip the Arf invariant; for odd $W_S$ with $B_W = I_s$, $(k'_+ - k'_-) \equiv (k_+ - k_-) + 4 \pmod 8$ forces two equal-sign coordinates $\{a, b\}$, so $u_* = e_a + e_b$ satisfies $B_W(u_*, u_*) = 0$ and negates $\Gamma$). Setting $u_{i_0} = u_*$, $u_i = 0$ ($i \neq i_0$), $C = 0$ reduces to $\Gamma(\overline{W}, q'_W) = +\Gamma(\overline{W}, q_W)$; aligning $(B_W, q_W) = (B'_W, q'_W)$ via $\mathrm{GL}_s(\mathbb{F}_2)$ then leaves $\theta'_1(\bar{m}) - \theta_1(\bar{m}) = \frac{1}{2}\delta$ with $\delta \in \chi^\perp$, matched by symmetric $C$.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Local-Global Lattice Classification and Deciding Invariants}
+
+Notice that $K = \mathbb{F}_p(t)$ is a separable quadratic extension of $K_0 = \mathbb{F}_p(u)$ ($t^2 - u t + 1 = 0$), $A = A_0 \oplus A_0 t$ is the integral closure of $A_0 = \mathbb{F}_p[u]$ in $K$, and $(\det U)\overline{\det U} \in (\mathbb{F}_p^\times)^2$ for all $U \in \mathrm{GL}_r(A)$. At the infinite place $v_\infty$ ($u = \infty$) of $A_0$, $(u^{-1} t)^2 - (u^{-1} t) + u^{-2} \equiv Y(Y - 1) \pmod{u^{-1}}$ splits into two distinct roots in $\mathbb{F}_p$ for every prime $p \ge 2$, so $\mathrm{SU}(V_K, H_K)(K_{0,\infty}) \cong \mathrm{SL}_r(\mathbb{F}_p((t)))$ is non-compact for all $r \ge 2$.
+
+For odd $p \ge 3$, $A_0$ has two tamely ramified places $\zeta \in \{+1, -1\}$ in $A$ with uniformizers $\pi_\zeta = 1 - \zeta t$ and norm uniformizers $\varpi_\zeta = \pi_\zeta \overline{\pi_\zeta} = 2 - \zeta u$. In Jacobowitz's local Jordan decomposition $H_{v_\zeta} \cong \bigoplus_{k \ge 0} L_{\zeta, k}$~\cite[Theorem 6.2]{Jacobowitz62}, odd-scale blocks are symplectic and unique, while each nonzero even-scale block $L_{\zeta, 2m}$ is classified by the Legendre symbol $\delta_{\zeta, 2m}(H_S) := \bigl(\frac{\det \overline{H}_{\zeta, 2m}}{p}\bigr) \in \{\pm 1\}$ of $\overline{H}_{\zeta, 2m} := (\varpi_\zeta^{-m} H|_{L_{\zeta, 2m}}) \bmod \pi_\zeta$. Set $\delta_0(W_S) := 1$ if $s = 0$ and $\bigl(\frac{\det \epsilon(B_{0,S})}{p}\bigr)$ if $s \ge 1$.
+
+\begin{theorem}[Closed-Form Deciding Invariants for Odd Primes $p \ge 3$]
+\label{thm:odd_global}
+For every odd prime $p \ge 3$, two perfect planon-only theories $(S, \theta)$ and $(S', \theta')$ of exponent $p^2$ are isometric if and only if they share the invariant tuple
+\begin{align*}
+\mathcal{I}_p(S, \theta) = \Big(&r,\; s,\; \delta_0(W_S),\; [\det H_S] \in (A_0 \setminus \{0\}) / (\mathbb{F}_p^\times)^2, \\
+&\mathrm{SNF}(H_S),\; \big(\delta_{+1, 2m}(H_S)\big)_{m \ge 0},\; \big(\delta_{-1, 2m}(H_S)\big)_{m \ge 0}\Big).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:odd_bijection} and Djokovi\'c's theorem on $(W_S, B_{0,S})$, it suffices to show $\mathcal{I}_p$ decides $(V_S, H_S) \cong (V_{S'}, H_{S'})$. Necessity is clear. Conversely, after scaling one basis vector of $V_{S'}$ by $c \in \mathbb{F}_p^\times$, we have $\det H_S = \det H_{S'}$ (which already gives $H_S = H_{S'}$ if $r = 1$). Assume $r \ge 2$. By Landherr's theorem~\cite{Landherr35,Scharlau85}, equal rank and equal determinant imply rational $K$-isometry. At split and unramified inert finite places $v$, $\mathrm{SNF}$ determines the local lattice and $\det \mathrm{Aut}_{A_v}(H_S) = U_1(A_v)$~\cite{Jacobowitz62}. At $\zeta \in \{\pm 1\}$, equality of $\mathrm{SNF}$ and $\delta_{\zeta, 2m}$ yields local isometries $U_{v_\zeta} \in \mathrm{GL}_r(A_{v_\zeta})$, and $\det \mathrm{Aut}_{A_{v_\zeta}}(H_S)$ contains $U_1^0(A_{v_\zeta}) = \{z \in U_1(A_{v_\zeta}) : z \equiv +1 \pmod{\pi_\zeta}\}$. Choosing a global unit $\eta \in \{1, t, -t, -t^2\} \subset U_1(A)$ matching $(\det U_{v_+} \bmod \pi_+, \det U_{v_-} \bmod \pi_-)$ and a rational $K$-isometry $\varphi_1^\dagger H_{S'} \varphi_1 = H_S$ with $\det \varphi_1 = \eta$ ensures $\det(\varphi_1^{-1} U_v) \in \det \mathrm{Aut}_{A_v}(H_S)$ at all finite places $v$. Adjusting $U_v$ by $M_v \in \mathrm{Aut}_{A_v}(H_S)$ of determinant $\det(\varphi_1^{-1} U_v)$ and applying Strong Approximation for $\mathrm{SU}(H_S)$~\cite{Shimura64,Prasad77} yields $\gamma \in \mathrm{SU}(H_S)(K)$ such that $U := \varphi_1 \gamma \in \bigcap_{v \text{ finite}} \mathrm{GL}_r(A_v) = \mathrm{GL}_r(A)$ satisfies $U^\dagger H_{S'} U = H_S$.
+\end{proof}
+
+At $p = 2$, $A_0 = \mathbb{F}_2[u]$ has a single wildly ramified place $v_0 = (u)$ in $A = \mathbb{F}_2[t, t^{-1}]$, with uniformizer $\pi := 1 + t$ ($u = \pi^2 t^{-1}$, $\operatorname{ord}_\pi(u) = 2$). We first record our general Newton--Hensel local lifting lemma.
+
+\begin{lemma}[Exact Newton--Hensel Local Hermitian Lifting Step]
+\label{lem:newton_hensel}
+Over any commutative ring with involution and $\bar{\cdot}$-fixed element $\varpi$, suppose $H_0 := U_0^\dagger H' U_0 = H + \varpi^k \Delta$, $H_{0,\mathrm{adj}}^\dagger = H_{0,\mathrm{adj}}$ satisfies $H_0 H_{0,\mathrm{adj}} = H_{0,\mathrm{adj}} H_0 = \varpi^e I_r$, and $Y^\dagger + Y = \varpi^\tau \Delta$ with $k \ge 2e + 2\tau + 1$. Setting $m := k - e - \tau$ and $U_1 := U_0 (I_r - \varpi^m H_{0,\mathrm{adj}} Y)$, one has $U_1^\dagger H' U_1 = H + \varpi^{k+1} E_1$ with $E_1 := \varpi^{2m - (k+1)} (H_{0,\mathrm{adj}} Y)^\dagger H_0 (H_{0,\mathrm{adj}} Y)$.
+\end{lemma}
+
+\begin{proof}
+Set $X := H_{0,\mathrm{adj}} Y$. Then $X^\dagger H_0 + H_0 X = \varpi^e (Y^\dagger + Y) = \varpi^{e+\tau} \Delta$, so $\varpi^m(X^\dagger H_0 + H_0 X) = \varpi^k \Delta$ cancels the $\varpi^k \Delta$ term of $(I_r - \varpi^m X^\dagger) H_0 (I_r - \varpi^m X)$, while $2m = 2k - 2e - 2\tau \ge k + 1$.
+\end{proof}
+
+\begin{theorem}[Complete Deciding Invariants for $p = 2$]
+\label{thm:p2_global}
+For $p = 2$, two perfect planon-only theories $(S, \theta)$ and $(S', \theta')$ of exponent $4$ are isometric if and only if:
+\begin{enumerate}
+\item $r = r'$, $s = s'$, $\pi(W_S) = \pi(W_{S'})$, $\Gamma(S_1, \theta_1) = \Gamma(S'_1, \theta'_1)$, $\det H_S = \det H_{S'}$, and $\mathrm{SNF}(H_S) = \mathrm{SNF}(H_{S'})$; and
+\item setting $K := 2\operatorname{ord}_{1+t}(\det H_S) + 6$, there exists $\widetilde{U} \in \mathrm{GL}_r(A / (1 + t)^K A)$ over the finite ring $A_K = \mathbb{F}_2[t, t^{-1}] / (1 + t)^K$ such that $\widetilde{U}^\dagger H_{S'} \widetilde{U} \equiv H_S \pmod{(1 + t)^K}$ and $\overline{U}_0 := \widetilde{U} \bmod (1 + t) \in \mathrm{GL}_r(\mathbb{F}_2)$ satisfies $\overline{U}_0(v_\theta) = v_{\theta'}$ together with $\beta_{S'} \circ \overline{U}_0 = \beta_S$ when $\pi(W_S) = \mathrm{even}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Necessity follows by reducing any global isometry modulo $\pi^K$. Conversely, assume (1)--(2) (if $r = 1$, $H_S = H_{S'}$ and $\mathrm{GL}_1(\mathbb{F}_2) = \{1\}$, so Theorem~\ref{thm:p2_fixed} applies directly). For $r \ge 2$, lift $\widetilde{U}$ to $U^{(0)} \in \mathrm{GL}_r(A_{v_0})$. Writing $e_u := \operatorname{ord}_u(\det H_S)$ gives $K = 4 e_u + 6 = 2(2 e_u + 3)$, so $(U^{(0)})^\dagger H_{S'} U^{(0)} = H_S + u^{k_0} \Delta_0$ with $k_0 = 2 e_u + 3$ and $\Delta_0^\dagger = \Delta_0 \in M_r(A_{v_0})$. At each step $k \ge 2 e_u + 3$, scaling $\operatorname{adj}(H_0)$ by the unit $u^{e_u}(\det H_0)^{-1} \in A_{0,v_0}^\times$ gives $H_{0,\mathrm{adj}}$ with $H_0 H_{0,\mathrm{adj}} = u^{e_u} I_r$, while setting $Y_{ij} := u \Delta_{ij}$, $Y_{ji} := 0$ ($i < j$) and $Y_{ii} := t \Delta_{ii}$ satisfies $Y^\dagger + Y = u^1 \Delta$ ($\tau_u = 1$) because $(t^{-1} + t)\Delta_{ii} = u \Delta_{ii}$. Since $k \ge 2 e_u + 2(1) + 1$, Lemma~\ref{lem:newton_hensel} ($\varpi = u$, $m = k - e_u - 1 \ge 2$) converges $u$-adically to an exact local isometry $U_{v_0} \in \mathrm{GL}_r(A_{v_0})$ satisfying $U_{v_0}^\dagger H_{S'} U_{v_0} = H_S$ and $U_{v_0} \equiv \overline{U}_0 \pmod{\pi}$.
+
+In $A_{v_0}$, $U_1^0(A_{v_0}) := \{z \in U_1(A_{v_0}) : z \equiv 1 \pmod{\pi^2}\} = \{w / \bar{w} : w \in 1 + \pi A_{v_0}\}$ has index $2$ in $U_1(A_{v_0})$ with coset representative $t = 1 + \pi \in U_1(A)$ ($t \equiv 1 \pmod{\pi}$), and $\det\{M \in \mathrm{Aut}_{A_{v_0}}(H_S) : M \equiv I_r \pmod{\pi}\} \supseteq U_1^0(A_{v_0})$~\cite{Jacobowitz62,Shimura64}. Since $\operatorname{Tr}_{K/K_0}((1+t)^{-1}) = 1$, $\det H_S = \det H_{S'}$ yields a rational $K$-isometry $\varphi_1^\dagger H_{S'} \varphi_1 = H_S$ with $\det \varphi_1 = \eta \in \{1, t\}$ matching the $U_1^0(A_{v_0})$-coset of $\det U_{v_0}$. Adjusting $U_{v_0}$ by $M_{v_0} \equiv I_r \pmod{\pi}$ in $\mathrm{Aut}_{A_{v_0}}(H_S)$ and $U_v$ ($v \neq v_0$) by $M_v \in \mathrm{Aut}_{A_v}(H_S)$ places $(\varphi_1^{-1} U_v M_v^{-1})_v$ in $\mathrm{SU}(H_S)(\mathbb{A}_{K_0, \mathrm{fin}})$. By Strong Approximation for $\mathrm{SU}(H_S)$, choosing $\gamma \in \mathrm{SU}(H_S)(K)$ in the open right coset $(\varphi_1^{-1} U_{v_0} M_{v_0}^{-1}) K_{v_0}^{(1)}$ of $K_{v_0}^{(1)} := \{g \in \mathrm{SU}(H_S)(K_{0,v_0}) \cap \mathrm{GL}_r(A_{v_0}) : g \equiv I_r \pmod{\pi}\}$ at $v_0$ and in $(\varphi_1^{-1} U_v M_v^{-1})(\mathrm{SU}(H_S)(K_{0,v}) \cap \mathrm{GL}_r(A_v))$ at all $v \neq v_0$ yields $U = \varphi_1 \gamma \in \mathrm{GL}_r(A)$ with $U^\dagger H_{S'} U = H_S$ and $U \equiv U_{v_0} M_{v_0}^{-1} \equiv \overline{U}_0 \pmod{1 + t}$, aligning all four invariants of Theorem~\ref{thm:p2_fixed}.
+\end{proof}
+
+\section{Formal and Computational Verification}
+
+The accompanying Lean~4 module \texttt{PC5626PlanonExponentP2.lean}, compiled with zero warnings, zero \texttt{sorry}, and zero \texttt{native\_decide}, verifies all 15 algebraic theorems underlying Theorems~\ref{thm:filtration}--\ref{thm:p2_global}. In addition, the standalone pure-stdlib Python~3 script \texttt{verify\_pc5626.py} independently checks: Hensel free-module decoupling across $p \in \{2, 3, 5\}$; length-$N$ compactified modularity ($N \in \{1, 2, 3\}$) of non-free 3D coupled models; Frobenius spin solvability on all $1{,}088$ symmetric $3\times 3$ and $4\times 4$ matrices over $\mathbb{F}_2$ and the 4-invariant bijection across $12$ families; exact agreement of $\mathcal{I}_3$ across all $2{,}106$ nondegenerate degree-$\le 1$ $2\times 2$ matrices at $p = 3$ ($59/59$ classes) and of Theorem~\ref{thm:p2_global} across all $112$ such matrices at $p = 2$ ($16/16$ classes); dyadic Newton--Hensel lifting ($u^5 \to u^6$); and six negative tamper controls.
+
+\begin{thebibliography}{99}
+
+\bibitem{Wickenden26}
+E.~Wickenden, W.~Shirley, A.~Beaudry, and M.~Hermele,
+``Excitation-detector principle and the algebraic theory of planon-only abelian fracton orders,''
+\emph{SciPost Phys.} \textbf{20}, 106 (2026); arXiv:2506.21773.
+
+\bibitem{RubaYang25}
+B.~Ruba and B.~Yang,
+``Witt groups and bulk-boundary correspondence for stabilizer states,''
+arXiv:2509.10418 (2025).
+
+\bibitem{Djokovic76}
+D.~{\v{Z}}.~Djokovi{\'c},
+``Hermitian matrices over polynomial rings,''
+\emph{J. Algebra} \textbf{43}, 359--374 (1976).
+
+\bibitem{Wall63}
+C.~T.~C.~Wall,
+``Quadratic forms on finite groups, and related topics,''
+\emph{Topology} \textbf{2}, 281--298 (1963).
+
+\bibitem{Wall72}
+C.~T.~C.~Wall,
+``Quadratic forms on finite groups II,''
+\emph{Bull. London Math. Soc.} \textbf{4}, 156--160 (1972).
+
+\bibitem{Jacobowitz62}
+R.~Jacobowitz,
+``Hermitian forms over local fields,''
+\emph{Amer. J. Math.} \textbf{84}, 441--465 (1962).
+
+\bibitem{Landherr35}
+W.~Landherr,
+``{\"A}qui\-valenz Hermite\-scher Formen {\"u}ber einem belie\-bigen algebra\-ischen Zahl\-k{\"o}rper,''
+\emph{Abh. Math. Sem. Univ. Hamburg} \textbf{11}, 245--248 (1935).
+
+\bibitem{Scharlau85}
+W.~Scharlau,
+\emph{Quadratic and Hermitian Forms},
+Grundlehren der mathematischen Wissenschaften, Vol.~270
+(Springer, Berlin, 1985).
+
+\bibitem{Shimura64}
+G.~Shimura,
+``Arithmetic of unitary groups,''
+\emph{Ann. of Math.} \textbf{79}, 369--409 (1964).
+
+\bibitem{Prasad77}
+G.~Prasad,
+``Strong approximation for semi-simple groups over function fields,''
+\emph{Ann. of Math.} \textbf{105}, 553--572 (1977).
+
+\end{thebibliography}
+
+\end{document}
