@@ -4,6 +4,6 @@
 [PASS] Block 3: Frobenius spin-character solvability (1088/1088) & p=2 4-invariant bijection (12/12 families).
 [PASS] Block 4: Odd-prime (p=3) closed-form local-global invariants verified (2106 matrices -> 59/59 classes).
 [PASS] Block 5: Even-prime (p=2) local-global invariants verified (112 matrices -> 16/16 classes).
-[PASS] Block 6: Exact Newton-Hensel local Hermitian congruence step verified (dyadic u^5 -> u^6).
+[PASS] Block 6: Exact Newton-Hensel step (u^5 -> u^6) & 4,096 char-2 rank-2 U_1^0 automorphism checks verified.
 [PASS] Block 7: All 6 negative tamper controls detected and rejected incomplete/invalid data.
 === ALL 7 VERIFICATION BLOCKS & 6 NEGATIVE TAMPER CONTROLS PASSED ===

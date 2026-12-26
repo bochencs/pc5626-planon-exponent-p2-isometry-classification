@@ -1074,7 +1074,100 @@ def verify_newton_hensel_local_step() -> None:
     # Verify U_1 == I_2 mod (1+t) AND H_1 == H_target mod u^6 (all 12 coefficients in pi vanish!)
     assert u1[0][0][0] == 1 and u1[0][1][0] == 0 and u1[1][0][0] == 0 and u1[1][1][0] == 1
     assert h1 == h_target
-    print("[PASS] Block 6: Exact Newton-Hensel local Hermitian congruence step verified (dyadic u^5 -> u^6).")
+
+    # Also verify characteristic-2 rank-2 block determinant surjectivity onto U_1^0(A_{v_0})
+    # via explicit quasi-reflections R_{v, z'} and scalar twist t^\varepsilon I_2 (4,096 cases)
+    n_bits = 10
+    mask = (1 << n_bits) - 1
+
+    def bmul(a: int, b: int) -> int:
+        res = 0
+        for i in range(n_bits):
+            if (a >> i) & 1:
+                res ^= b << i
+        return res & mask
+
+    def binv(a: int) -> int:
+        r = 1
+        for k in range(1, n_bits):
+            if (bmul(a, r) >> k) & 1:
+                r ^= 1 << k
+        assert bmul(a, r) == 1
+        return r
+
+    bt = 0b11
+    btinv = binv(bt)
+    bpibar = bmul(0b10, btinv)
+    bu = bt ^ btinv
+    bu2 = bmul(bu, bu)
+    bt2inv = binv(bmul(bt, bt))
+
+    def bconj(a: int) -> int:
+        res, pw = 0, 1
+        for i in range(n_bits):
+            if (a >> i) & 1:
+                res ^= pw
+            pw = bmul(pw, bpibar)
+        return res
+
+    def bord(x: int) -> int:
+        return n_bits if x == 0 else (x & -x).bit_length() - 1
+
+    def bdiv(num: int, den: int) -> int:
+        k = bord(den)
+        assert bord(num) >= k
+        return bmul(num >> k, binv(den >> k))
+
+    def eval_m2(m2, v, w):
+        return (
+            bmul(bconj(v[0]), bmul(m2[0][0], w[0]) ^ bmul(m2[0][1], w[1]))
+            ^ bmul(bconj(v[1]), bmul(m2[1][0], w[0]) ^ bmul(m2[1][1], w[1]))
+        )
+
+    u1_0_vals = sorted(set(bmul(w, binv(bconj(w))) for w in range(1, 1 << n_bits, 2)))
+    c2_cases = 0
+    for m_ord in (0, 1):
+        for b_bits in range(8):
+            b_val = ((1 << m_ord) | (b_bits << (m_ord + 1))) & mask
+            bc_val = bconj(b_val)
+            for a_val in (0, bu, bu2, bu ^ bu2):
+                for c_val in (0, bu, bu2, bu ^ bu2):
+                    m2 = [[a_val, b_val], [bc_val, c_val]]
+                    cands = [(1, 0), (0, 1), (1, 1), (1, bt)]
+                    best_v = min(cands, key=lambda v: bord(eval_m2(m2, v, v)))
+                    hv = eval_m2(m2, best_v, best_v)
+                    target_ord = m_ord + 1 if m_ord % 2 == 1 else m_ord + 2
+                    assert bord(hv) == target_ord
+                    chk_mask = (1 << (n_bits - target_ord)) - 1
+                    for z_val in u1_0_vals:
+                        if m_ord % 2 == 1:
+                            z_eff, sc = z_val, 1
+                        elif bord(z_val ^ 1) == 2:
+                            z_eff, sc = bmul(bt2inv, z_val), bt
+                            assert bord(z_eff ^ 1) >= 4
+                        else:
+                            z_eff, sc = z_val, 1
+                        rmat = [[1, 0], [0, 1]]
+                        for j in range(2):
+                            ej = (1, 0) if j == 0 else (0, 1)
+                            coeff = bdiv(bmul(1 ^ z_eff, eval_m2(m2, best_v, ej)), hv)
+                            assert bord(coeff) >= 1
+                            rmat[0][j] ^= bmul(coeff, best_v[0])
+                            rmat[1][j] ^= bmul(coeff, best_v[1])
+                        mmat = [[bmul(sc, rmat[i][j]) for j in range(2)] for i in range(2)]
+                        assert bord(mmat[0][0] ^ 1) >= 1 and bord(mmat[1][1] ^ 1) >= 1
+                        assert bord(mmat[0][1]) >= 1 and bord(mmat[1][0]) >= 1
+                        mdag = [[bconj(mmat[0][0]), bconj(mmat[1][0])], [bconj(mmat[0][1]), bconj(mmat[1][1])]]
+                        tmp = [[bmul(m2[i][0], mmat[0][j]) ^ bmul(m2[i][1], mmat[1][j]) for j in range(2)] for i in range(2)]
+                        prod = [[bmul(mdag[i][0], tmp[0][j]) ^ bmul(mdag[i][1], tmp[1][j]) for j in range(2)] for i in range(2)]
+                        for i in range(2):
+                            for j in range(2):
+                                assert (prod[i][j] & chk_mask) == (m2[i][j] & chk_mask)
+                        det_m = bmul(mmat[0][0], mmat[1][1]) ^ bmul(mmat[0][1], mmat[1][0])
+                        assert (det_m & chk_mask) == (z_val & chk_mask)
+                        c2_cases += 1
+    assert c2_cases == 4096
+    print("[PASS] Block 6: Exact Newton-Hensel step (u^5 -> u^6) & 4,096 char-2 rank-2 U_1^0 automorphism checks verified.")
 
 
 # ---------------------------------------------------------------------------
